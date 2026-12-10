@@ -24,8 +24,8 @@ def validate(entry: str) -> str:
         raise ValueError("entry must be one line")
     if entry.strip() != entry:
         raise ValueError("entry must not have surrounding whitespace")
-    if not entry.endswith("."):
-        raise ValueError("entry must end with a full stop")
+    if not entry.endswith((".", "!", "?")):
+        raise ValueError("entry must end with terminal punctuation")
     return entry
 
 
